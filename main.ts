@@ -51,6 +51,18 @@ try {
   process.exitCode = 1;
 }
 
+// Stillwater Pond hand-in check: the pond only fishes if its page, its script
+// and its three cover shots all made the trip into the output folder. Name
+// anything missing on stderr instead of handing the judge a dry pond.
+const pondPieces = ['game/index.html', 'game/src/main.js', 'screenshots/1-start.png', 'screenshots/2-play.png', 'screenshots/3-shop.png'];
+const missingPieces = pondPieces.filter((piece) => !existsSync(join(out, piece)));
+if (missingPieces.length > 0) {
+  console.error(`stillwater-pond: output is missing ${missingPieces.join(', ')}`);
+  process.exitCode = 1;
+} else if (process.exitCode !== 1) {
+  console.log('stillwater-pond: page, script and 3 screenshots handed in; dossier.json written.');
+}
+
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
 
 /**
